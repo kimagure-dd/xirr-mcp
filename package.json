@@ -1,0 +1,60 @@
+{
+  "name": "@kimagure-dd/xirr-mcp",
+  "version": "0.1.0",
+  "description": "MCP server for XIRR (Internal Rate of Return) calculation with Rakuten Securities CSV support",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "claude",
+    "anthropic",
+    "xirr",
+    "irr",
+    "finance",
+    "investment",
+    "rakuten-securities"
+  ],
+  "homepage": "https://github.com/kimagure-dd/xirr-mcp",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kimagure-dd/xirr-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/kimagure-dd/xirr-mcp/issues"
+  },
+  "license": "MIT",
+  "author": "kimagure-dd <contact@kimagure-dd.dev>",
+  "type": "module",
+  "main": "./dist/index.js",
+  "bin": {
+    "xirr-mcp": "./dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "start": "node dist/index.js",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "tsc --noEmit",
+    "prepublishOnly": "npm run build && npm test"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "zod": "^3.23.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
